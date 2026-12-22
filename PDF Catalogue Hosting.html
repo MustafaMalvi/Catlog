@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDF Catalogue Hosting</title>
+<meta name="claude:search" content="A two-page website for a PDF catalogue hosting service, with an Asian Traders demonstration page. Visitors read about the service, prepare an enquiry, and view a demo PDF with page, zoom, full-screen and download controls.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf8;--ink:#14231e;--mute:#53635d;--card:#fff;--line:#dfe5e1;--acc:#08765a;--on:#fff;--soft:#e7f3ee;--head:Manrope,system-ui,sans-serif;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body.shop{--bg:#f5f1eb;--ink:#2a2a2b;--mute:#625e59;--card:#fffdfa;--line:#e2d9cd;--acc:#a85a05;--soft:#fbebd2;--head:"Bricolage Grotesque",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{--bg:#101815;--ink:#edf3f0;--mute:#a7b6af;--card:#18231f;--line:#2d3d36;--acc:#3fc79c;--on:#06251b;--soft:#183a2e}:root:not([data-theme=light]) body.shop{--bg:#1c1b1a;--ink:#f3eee6;--mute:#b9b0a4;--card:#272523;--line:#403b35;--acc:#f0a63c;--on:#2a1a02;--soft:#3d2f19}}
+:root[data-theme=dark] body{--bg:#101815;--ink:#edf3f0;--mute:#a7b6af;--card:#18231f;--line:#2d3d36;--acc:#3fc79c;--on:#06251b;--soft:#183a2e}
+:root[data-theme=dark] body.shop{--bg:#1c1b1a;--ink:#f3eee6;--mute:#b9b0a4;--card:#272523;--line:#403b35;--acc:#f0a63c;--on:#2a1a02;--soft:#3d2f19}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,5.5vw,3.7rem)}h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}h3{font-size:1.1rem}p{margin:0 0 14px;color:var(--mute)}
+section{padding:56px 0}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+nav b{margin-right:auto;font:800 1.2rem var(--head)}nav a{color:var(--ink);text-decoration:none;font-weight:600}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn,nav a.btn{display:inline-block;background:var(--acc);color:var(--on);border:1px solid var(--acc);border-radius:8px;padding:10px 18px;font:600 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.alt,nav a.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.g{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+ul{padding-left:20px;margin:0}li{margin:6px 0}
+ul.cols{columns:2 260px}
+ol{list-style:none;padding:0;counter-reset:s;border-left:3px solid var(--acc)}
+ol li{counter-increment:s;padding:8px 0 8px 22px}ol li:before{content:"Step " counter(s) ": ";font-weight:800;color:var(--acc)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:4px 0 12px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute)}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+#shop,body.shop #home{display:none}body.shop #shop{display:block}
+#viewer{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#viewer.full{position:fixed;inset:0;z-index:20;border-radius:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.bar .btn{padding:6px 14px}
+#stage{overflow:auto;height:75vh;background:var(--soft);padding:16px;text-align:center;flex:1;overscroll-behavior-x:contain}
+#viewer.full #stage{height:auto}
+#stage canvas{box-shadow:0 6px 24px #0003}
+</style>
+</head>
+<body>
+
+<div id="home">
+<nav class="w"><b>Catalogue Link</b><a href="#how">How it works</a><a href="#pricing">Quotation</a><a href="#contact">Contact</a><a class="btn" href="#asian-traders">View Example Catalogue</a></nav>
+<main class="w">
+<section class="g">
+<div><h1>Stop Sending Large PDFs. Share One Simple Link.</h1><p>Your existing product catalogue, hosted online and ready to view anytime. Give your customers a better way to access your catalogue.</p><div class="row"><a class="btn" href="#asian-traders">View Example Catalogue</a><a class="btn alt" href="#pricing">Request a quotation</a></div></div>
+<svg viewBox="0 0 460 320" role="img" aria-label="The same PDF page shown on a desktop and a smartphone">
+<rect x="10" y="20" width="360" height="240" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/><rect x="28" y="38" width="324" height="28" rx="14" fill="var(--soft)"/><text x="44" y="57" font-size="13" fill="var(--ink)">yourlink / your-business</text>
+<rect x="110" y="80" width="150" height="165" fill="var(--bg)" stroke="var(--line)"/><rect x="126" y="96" width="80" height="12" fill="var(--acc)"/><path d="M126 130h118M126 150h118M126 170h90M126 190h118M126 210h70" stroke="var(--line)" stroke-width="7"/><path d="M150 260h80l15 35h-110z" fill="var(--ink)"/>
+<rect x="315" y="105" width="130" height="208" rx="22" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/><rect x="331" y="135" width="98" height="140" fill="var(--bg)" stroke="var(--line)"/><rect x="343" y="150" width="50" height="10" fill="var(--acc)"/><path d="M343 182h74M343 200h74M343 218h50M343 236h74" stroke="var(--line)" stroke-width="6"/></svg>
+</section>
+
+<section class="g"><div><h2>Large PDFs are awkward to share</h2><p>For shops, hardware stores, wholesalers, distributors, manufacturers, and electrical, furniture and clothing businesses.</p></div>
+<ul><li>Big files take time and mobile data to send and download.</li><li>Customers lose the file in busy chats or run short of storage.</li><li>Old versions keep circulating after prices or ranges change.</li><li>Every new enquiry means sending the file again.</li></ul></section>
+
+<section id="how"><h2>How the service works</h2><ol><li>You provide your existing PDF catalogue.</li><li>We upload and host it online.</li><li>We create a branded webpage for your business.</li><li>You share your webpage link with customers.</li><li>Customers open the link and view the PDF in their browser.</li></ol></section>
+
+<section class="g"><div><h2>What you gain</h2><p>Your catalogue stays exactly as you designed it. We host and display it; we don’t rebuild it or sell from it.</p></div><ul><li>One link to share, instead of a heavy attachment.</li><li>Customers can view it whenever they like.</li><li>Your name and branding around your catalogue.</li><li>Replace the PDF and keep sharing the same link.</li></ul></section>
+
+<section><h2>Before and after</h2><div class="g">
+<div class="box"><h3>Traditional method</h3><p>Business sends a large PDF through WhatsApp.</p><p>📎 catalogue-final-v3.pdf<br>Download, wait, save, find it again later.</p></div>
+<div class="box" style="background:var(--soft);border-color:var(--acc)"><h3>Our method</h3><p>Business shares one webpage link, and the customer opens the catalogue online.</p><p>🔗 yourlink / your-business<br>Tap and view.</p></div></div></section>
+
+<section class="box g"><div><h2>See an example business page</h2><p>Asian Traders, Bhavnagar: a demonstration of what your customers would see.</p></div><div><a class="btn" href="#asian-traders">View Example Catalogue</a></div></section>
+
+<section><h2>Service features</h2><ul class="cols"><li>Online PDF catalogue hosting</li><li>Individual webpage for each business</li><li>Custom business name and branding</li><li>Direct PDF viewing in the browser</li><li>PDF download option</li><li>Mobile-friendly PDF viewing</li><li>Easy sharing through WhatsApp and other platforms</li><li>No application installation required</li><li>Multiple PDF catalogues per business</li><li>Easy replacement with updated PDFs</li><li>Simple, memorable webpage links</li></ul></section>
+
+<section id="pricing" class="g"><div><h2>Request a quotation</h2><p>Tell us what you need. The price depends on the number and size of your PDFs and how often you update them.</p></div>
+<div class="box"><label>Business name<input id="qn"></label><label>Business type<select id="qt"><option>Retail shop</option><option>Hardware store</option><option>Wholesaler</option><option>Distributor</option><option>Manufacturer</option><option>Electrical business</option><option>Furniture business</option><option>Clothing business</option></select></label><label>Number of PDF catalogues<input id="qc" type="number" min="1" value="1"></label><button class="btn" id="qb">Copy enquiry message</button><textarea id="qo" rows="4" hidden readonly></textarea><p id="qs" aria-live="polite"></p></div></section>
+
+<section><h2>Frequently asked questions</h2>
+<details><summary>Do you create or redesign the catalogue?</summary><p>No. You provide your finished PDF and we host and display it.</p></details>
+<details><summary>Do customers need an app?</summary><p>No. The link opens in their web browser.</p></details>
+<details><summary>Can I update my catalogue?</summary><p>Yes. Send the new PDF and we replace the old one on the same page.</p></details>
+<details><summary>Can I have more than one catalogue?</summary><p>Yes. One business page can hold several PDFs.</p></details>
+<details><summary>Can customers order or pay online?</summary><p>No. This is a viewing service; customers contact your business directly.</p></details></section>
+
+<section id="contact"><h2>Contact us</h2><p>Phone or WhatsApp: to be added<br>Email: to be added</p><p>Copy your enquiry message above and send it to us once these details are in place.</p></section>
+</main>
+<footer><div class="w">Catalogue Link (working name). PDF catalogue hosting and online viewing.</div></footer>
+</div>
+
+<div id="shop">
+<nav class="w"><b>▰ Asian Traders</b><a href="#shop-catalogue">Catalogue</a><a href="#shop-about">About</a><a href="#home">Hosting service</a><a class="btn" href="#shop-contact">Contact</a></nav>
+<main class="w">
+<section style="padding:28px 0"><h1>Welcome to Asian Traders</h1><p>Explore our product catalogue online. Browse our collection and discover the products we offer.</p><div class="row"><button class="btn dl">Download Catalogue</button><a class="btn alt" href="#shop-contact">Contact the Shop</a></div></section>
+<div id="shop-catalogue">
+<div id="viewer"><div class="bar"><button class="btn alt" id="prev">Previous</button><span id="pg" aria-live="polite">Loading</span><button class="btn alt" id="next">Next</button><button class="btn alt" id="out" aria-label="Zoom out">−</button><span id="zm">100%</span><button class="btn alt" id="in" aria-label="Zoom in">+</button><button class="btn alt" id="fs">Full screen</button><button class="btn dl">Download</button></div><div id="stage"></div></div>
+<p id="msg" style="margin-top:10px">Demonstration PDF. These are placeholder pages, not Asian Traders products.</p>
+<label>Preview your own PDF (stays on this device, nothing is uploaded)<input type="file" id="file" accept="application/pdf"></label></div>
+<section id="shop-about" class="g"><div><h2>Business information</h2><p>Asian Traders<br>Bhavnagar, Gujarat, India</p><p>Street address and opening hours: to be added by the business.</p></div>
+<div id="shop-contact" class="box"><h3>Contact the shop</h3><p>Phone: to be added<br>WhatsApp: to be added<br>Email: to be added</p></div></section>
+</main>
+<footer><div class="w"><b>Asian Traders</b>, Bhavnagar. Demonstration catalogue page.</div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function demoPdf(){
+  const pages=[["ASIAN TRADERS","Demonstration catalogue","Bhavnagar, Gujarat"],["Page 2","Your catalogue pages appear here","exactly as designed."],["Page 3","Placeholder page","No real products are shown."],["Page 4","End of demonstration PDF",""]];
+  const o=["<</Type/Catalog/Pages 2 0 R>>","","<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"],kids=[];
+  pages.forEach(p=>{const n=o.length+1;kids.push(n+" 0 R");
+    const s=`0.96 0.65 0.14 rg 0 752 595 90 re f 0.16 g BT /F 34 Tf 50 620 Td (${p[0]}) Tj /F 18 Tf 0 -44 Td (${p[1]}) Tj 0 -28 Td (${p[2]}) Tj ET 0.8 G 50 100 495 390 re S BT /F 16 Tf 225 290 Td (DEMO PLACEHOLDER) Tj ET`;
+    o.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F 3 0 R>>>>/Contents ${n+1} 0 R>>`,`<</Length ${s.length}>>stream\n${s}\nendstream`)});
+  o[1]=`<</Type/Pages/Kids[${kids.join(" ")}]/Count ${kids.length}>>`;
+  let f="%PDF-1.4\n";const off=o.map((b,i)=>{const at=f.length;f+=`${i+1} 0 obj\n${b}\nendobj\n`;return at});
+  const x=f.length;f+=`xref\n0 ${o.length+1}\n0000000000 65535 f \n`+off.map(a=>String(a).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size ${o.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+  return new TextEncoder().encode(f);
+}
+let data=demoPdf(),name="asian-traders-demo.pdf",doc,page=1,zoom=1,job=0;
+async function load(bytes){
+  try{doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;page=1;zoom=1;draw();return true}
+  catch(e){$("msg").textContent="This PDF could not be opened. Try another file without a password.";return false}
+}
+async function draw(){
+  if(!doc||!$("stage").clientWidth)return;
+  const id=++job,p=await doc.getPage(page);
+  const fit=Math.min($("stage").clientWidth-32,800)/p.getViewport({scale:1}).width;
+  const v=p.getViewport({scale:fit*zoom}),r=devicePixelRatio||1,c=document.createElement("canvas");
+  c.width=v.width*r;c.height=v.height*r;c.style.width=v.width+"px";c.style.height=v.height+"px";
+  await p.render({canvasContext:c.getContext("2d"),viewport:v,transform:[r,0,0,r,0,0]}).promise;
+  if(id!==job)return;
+  $("stage").replaceChildren(c);$("pg").textContent=`Page ${page} of ${doc.numPages}`;$("zm").textContent=Math.round(zoom*100)+"%";
+}
+const go=n=>{if(doc){page=Math.max(1,Math.min(doc.numPages,n));$("stage").scrollTop=0;draw()}};
+const z=d=>{zoom=Math.max(.5,Math.min(3,zoom+d));draw()};
+$("prev").onclick=()=>go(page-1);$("next").onclick=()=>go(page+1);$("in").onclick=()=>z(.25);$("out").onclick=()=>z(-.25);
+function full(on){$("viewer").classList.toggle("full",on);$("fs").textContent=on?"Exit full screen":"Full screen";document.body.style.overflow=on?"hidden":"";draw()}
+let t0=null;
+$("stage").addEventListener("touchstart",e=>{const s=$("stage"),t=e.touches[0];t0=e.touches.length===1?{x:t.clientX,y:t.clientY,l:s.scrollLeft<=2,r:s.scrollLeft+s.clientWidth>=s.scrollWidth-2}:null},{passive:true});
+$("stage").addEventListener("touchend",e=>{if(!t0||e.touches.length)return;const dx=e.changedTouches[0].clientX-t0.x,dy=e.changedTouches[0].clientY-t0.y;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)){if(dx<0&&t0.r)go(page+1);if(dx>0&&t0.l)go(page-1)}t0=null},{passive:true});
+$("fs").onclick=()=>full(!$("viewer").classList.contains("full"));
+addEventListener("keydown",e=>{if(!document.body.classList.contains("shop")||e.target.tagName==="INPUT")return;if(e.key==="Escape")full(false);if(e.key==="ArrowRight")go(page+1);if(e.key==="ArrowLeft")go(page-1)});
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const b=new Uint8Array(await f.arrayBuffer());if(await load(b)){data=b;name=f.name;$("msg").textContent="Previewing your file: "+f.name}};
+const saver=window.claude&&claude.use?claude.use("downloads"):null;
+document.querySelectorAll(".dl").forEach(b=>b.onclick=async()=>{
+  const blob=new Blob([data],{type:"application/pdf"});
+  try{const d=saver&&await saver;
+    if(d)await d.save({filename:name,data:blob});
+    else if(saver)$("msg").textContent="Downloading isn’t available in this view.";
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+  }catch(e){$("msg").textContent="The download didn’t complete. Select Download to try again."}
+});
+$("qb").onclick=async()=>{
+  const t=`Hello, I would like a quotation for PDF catalogue hosting.\nBusiness: ${$("qn").value||"(name)"}\nType: ${$("qt").value}\nCatalogues: ${$("qc").value}`;
+  $("qo").value=t;$("qo").hidden=false;
+  try{await navigator.clipboard.writeText(t);$("qs").textContent="Enquiry message copied."}
+  catch(e){$("qo").select();$("qs").textContent="Select the message above and copy it."}
+};
+function route(){
+  const h=location.hash.slice(1),shop=h==="asian-traders"||h.startsWith("shop-"),was=document.body.classList.contains("shop");
+  full(false);document.body.classList.toggle("shop",shop);document.title=shop?"Asian Traders Catalogue":"PDF Catalogue Hosting";
+  const t=$(h);if(t&&h!=="home"&&h!=="shop")t.scrollIntoView();else if(shop!==was||h==="home")scrollTo(0,0);
+  if(shop)draw();
+}
+addEventListener("hashchange",route);
+let tm;addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(draw,200)});
+route();load(data);
+</script>
+</body>
+</html>
