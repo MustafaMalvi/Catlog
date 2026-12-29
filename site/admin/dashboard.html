@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics (private)</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/admin/assets/admin.css"></head>
+<body><header class="top"><h1>Visitor analytics <span class="empty">(private)</span></h1><button class="btn" id="out" type="button">Sign out</button></header>
+<main class="wrap">
+<div class="filters" role="group" aria-label="Date range">
+<button class="btn" data-p="today" type="button">Today</button><button class="btn" data-p="7" type="button">Last 7 days</button><button class="btn on" data-p="30" type="button">Last 30 days</button><button class="btn" data-p="month" type="button">This month</button>
+<label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label>
+<label>Graph <select id="gran"><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select></label>
+<button class="btn pri" id="apply" type="button">Apply</button></div>
+<div id="err" class="msg" role="alert" hidden></div>
+<div class="kpis" id="kpis"></div>
+<div class="card chart"><h2>Visitors and page views</h2><div class="legend"><span><b class="c1"></b>Unique visitors</span><span><b class="c2"></b>Page views</span></div><div id="chart"></div></div>
+<div class="grid" id="lists"></div>
+<p class="note">Unique visitors are counted per day: the same person on two different days counts twice, because no cookies or permanent identifiers are used. Traffic sources, devices, browsers, systems and locations count visits. Country and city appear only when your host or CDN provides them.</p>
+</main><script src="/admin/analytics/app.js"></script></body></html>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "door-handles",
+    "title": "Door Handles Catalogue",
+    "description": "Sample placeholder PDF. Replace with the original Asian Traders catalogue.",
+    "file": "door-handles.pdf",
+    "sample": true
+  },
+  {
+    "id": "locks",
+    "title": "Locks Catalogue",
+    "description": "Sample placeholder PDF. Replace with the original Asian Traders catalogue.",
+    "file": "locks.pdf",
+    "sample": true
+  },
+  {
+    "id": "hinges",
+    "title": "Hinges Catalogue",
+    "description": "Sample placeholder PDF. Replace with the original Asian Traders catalogue.",
+    "file": "hinges.pdf",
+    "sample": true
+  },
+  {
+    "id": "other-collections",
+    "title": "Other Product Collections",
+    "description": "Sample placeholder PDF. Replace with the original Asian Traders catalogue.",
+    "file": "other-collections.pdf",
+    "sample": true
+  }
+]
