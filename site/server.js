@@ -11,7 +11,12 @@ const mountAdmin = require('./lib/admin');
 const E = process.env;
 const PROD = E.NODE_ENV === 'production';
 const PORT = Number(E.PORT) || 3000;
-const SITE_URL = (E.SITE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
+const SITE_URL = (
+  E.SITE_URL ||
+  (process.env.RENDER_EXTERNAL_HOSTNAME
+    ? `https://${process.env.RENDER_EXTERNAL_HOSTNAME}`
+    : `http://localhost:${PORT}`)
+).replace(/\/+$/, '');
 const ORIGIN = new URL(SITE_URL).origin;
 const ROOT = __dirname;
 const PUB = path.join(ROOT, 'public');
