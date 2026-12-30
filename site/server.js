@@ -31,7 +31,7 @@ const oneLine = (v, max) => clean(v, max).replace(/\s+/g, ' ');
 
 const app = express();
 app.disable('x-powered-by');
-app.set('trust proxy', Number(E.TRUST_PROXY) || 0);
+app.set('trust proxy', PROD ? 1 : 0);
 
 // HTTPS enforcement in production
 app.use((req, res, next) => {
